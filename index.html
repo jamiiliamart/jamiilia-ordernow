@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout | Bargainsshoppe Kenya</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    :root {
+      --mpesa-blue: #0055A4;
+      --whatsapp-green: #25D366;
+      --kenyan-red: #C8102E;
+      --kenyan-green: #007A3D;
+      --light-gray: #f8f9fa;
+      --dark-gray: #343a40;
+      --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: var(--dark-gray);
+      line-height: 1.6;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* Header Styles */
+    header {
+      text-align: center;
+      padding: 30px 0;
+      margin-bottom: 30px;
+      animation: fadeInDown 0.8s ease;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: 800;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .logo span {
+      color: var(--kenyan-red);
+      -webkit-text-fill-color: var(--kenyan-red);
+    }
+
+    .tagline {
+      color: #666;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    /* Contact Bar */
+    .contact-bar {
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      animation: fadeIn 1s ease;
+    }
+
+    .contact-title {
+      text-align: center;
+      color: var(--mpesa-blue);
+      margin-bottom: 15px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .support-numbers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .support-item {
+      background: var(--light-gray);
+      padding: 15px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.3s;
+    }
+
+    .support-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .support-item i {
+      color: var(--kenyan-red);
+      font-size: 20px;
+    }
+
+    .support-item strong {
+      color: var(--dark-gray);
+      display: block;
+      font-size: 14px;
+    }
+
+    .support-item span {
+      color: var(--mpesa-blue);
+      font-weight: 600;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp-green);
+      color: white;
+    }
+
+    .btn-whatsapp:hover {
+      background: #1faa55;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+    }
+
+    .btn-email {
+      background: var(--mpesa-blue);
+      color: white;
+    }
+
+    .btn-email:hover {
+      background: #004080;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 85, 164, 0.4);
+    }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      animation: fadeInUp 0.8s ease;
+    }
+
+    .card-title {
+      font-size: 24px;
+      color: var(--mpesa-blue);
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 3px solid var(--light-gray);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--dark-gray);
+      font-size: 15px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #e1e1e1;
+      border-radius: 12px;
+      font-size: 15px;
+      outline: none;
+      transition: all 0.3s;
+      background: #fafafa;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--whatsapp-green);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(37, 211, 102, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .required {
+      color: var(--kenyan-red);
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--gradient-primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 18px;
+      font-weight: 700;
+      font-size: 17px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    .submit-btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    /* Location Section */
+    .location-box {
+      background: linear-gradient(135deg, var(--kenyan-green), #009e4d);
+      color: white;
+      padding: 25px;
+      border-radius: 16px;
+      margin-bottom: 25px;
+      box-shadow: 0 5px 15px rgba(0, 122, 61, 0.3);
+    }
+
+    .location-box h3 {
+      margin-bottom: 15px;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .location-box p {
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .location-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .location-btn {
+      background: white;
+      color: var(--kenyan-green);
+      padding: 12px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      transition: all 0.3s;
+      text-align: center;
+      justify-content: center;
+    }
+
+    .location-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255,255,255,0.3);
+    }
+
+    /* Videos Section */
+    .videos-section {
+      margin-top: 50px;
+      animation: fadeIn 1s ease;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 28px;
+      color: var(--mpesa-blue);
+      margin-bottom: 30px;
+      font-weight: 700;
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .video-container {
+      background: white;
+      padding: 15px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .video-container:hover {
+      transform: translateY(-5px);
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .video-title {
+      text-align: center;
+      margin-top: 15px;
+      color: var(--dark-gray);
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-content {
+      background: white;
+      padding: 50px 40px;
+      border-radius: 24px;
+      max-width: 500px;
+      text-align: center;
+      animation: slideIn 0.5s ease;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    @keyframes slideIn {
+      from { transform: translateY(-50px) scale(0.8); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .modal-icon {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, var(--whatsapp-green), #1faa55);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      color: white;
+      font-size: 50px;
+      animation: scaleIn 0.5s ease 0.2s both;
+    }
+
+    @keyframes scaleIn {
+      from { transform: scale(0); }
+      to { transform: scale(1); }
+    }
+
+    .modal h2 {
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .modal p {
+      color: #555;
+      margin-bottom: 30px;
+      line-height: 1.8;
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    .modal-btn {
+      background: var(--gradient-primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 16px 40px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 17px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .modal-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .logo {
+        font-size: 24px;
+      }
+      
+      .support-numbers {
+        grid-template-columns: 1fr;
+      }
+      
+      .action-buttons {
+        flex-direction: column;
+      }
+      
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+      
+      .card {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="logo">Bargainsshoppe<span>.</span>co<span>.</span>ke</div>
+      <p class="tagline">Your One-Stop Shopping Destination</p>
+    </header>
+
+    <!-- Contact Bar -->
+    <div class="contact-bar">
+      <div class="contact-title">
+        <i class="fas fa-headset"></i> Need Help? Contact Our Support
+      </div>
+      
+      <div class="support-numbers">
+        <div class="support-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>
+            <strong>Nairobi</strong>
+            <span>0202307007</span>
+          </div>
+        </div>
+        <div class="support-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>
+            <strong>Mombasa</strong>
+            <span>0518009090</span>
+          </div>
+        </div>
+        <div class="support-item">
+          <i class="fas fa-phone-alt"></i>
+          <div>
+            <strong>Countrywide</strong>
+            <span>0758767967 / 0100185501</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <a href="https://wa.me/254774755356" target="_blank" class="btn btn-whatsapp">
+          <i class="fab fa-whatsapp"></i> WhatsApp Us
+        </a>
+        <a href="https://wa.me/254785151815" target="_blank" class="btn btn-whatsapp">
+          <i class="fab fa-whatsapp"></i> WhatsApp Us
+        </a>
+        <a href="mailto:businesshopablecommerce@gmail.com" class="btn btn-email">
+          <i class="fas fa-envelope"></i> Email Us
+        </a>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      
+      <!-- LEFT SIDE: ORDER FORM -->
+      <div class="card">
+        <h2 class="card-title"><i class="fas fa-shopping-cart"></i> Order Details</h2>
+        
+        <form id="orderForm" action="https://formsubmit.co/businesshopablecommerce@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New Order from Bargainsshoppe Website">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+
+          <div class="form-group">
+            <label for="itemName">
+              <i class="fas fa-box"></i> Item Name <span class="required">*</span>
+            </label>
+            <input type="text" id="itemName" name="Item Name" required placeholder="Enter the name of the item you need">
+          </div>
+
+          <div class="form-group">
+            <label for="fullName">
+              <i class="fas fa-user"></i> Full Name <span class="required">*</span>
+            </label>
+            <input type="text" id="fullName" name="Full Name" required placeholder="Enter your full name">
+          </div>
+
+          <div class="form-group">
+            <label for="phone">
+              <i class="fas fa-phone"></i> Phone Number <span class="required">*</span>
+            </label>
+            <input type="tel" id="phone" name="Phone Number" required placeholder="e.g., 0712 345 678">
+          </div>
+
+          <div class="form-group">
+            <label for="email">
+              <i class="fas fa-envelope"></i> Email Address <span class="required">*</span>
+            </label>
+            <input type="email" id="email" name="Email Address" required placeholder="your.email@example.com">
+          </div>
+
+          <div class="form-group">
+            <label for="location">
+              <i class="fas fa-map-marker-alt"></i> Delivery Location <span class="required">*</span>
+            </label>
+            <textarea id="location" name="Delivery Location" required placeholder="Town, Estate, Building, or Landmark"></textarea>
+          </div>
+
+          <button type="submit" id="submitBtn" class="submit-btn" disabled>
+            <i class="fas fa-paper-plane"></i> Submit Order
+          </button>
+        </form>
+      </div>
+
+      <!-- RIGHT SIDE: LOCATION -->
+      <div class="card">
+        <h2 class="card-title"><i class="fas fa-store"></i> Visit Our Store</h2>
+
+        <div class="location-box">
+          <h3><i class="fas fa-map-pin"></i> Visit Us At:</h3>
+          <p>
+            <strong>Godown No. 21, Sultan Hamud Town</strong><br>
+            Mombasa Road<br>
+            <em>(Just before Emali, on your way to Makueni)</em>
+          </p>
+          
+          <div class="location-buttons">
+            <a href="https://bit.ly/BARGAINSHOPPELOCATION" target="_blank" class="location-btn">
+              <i class="fas fa-link"></i> View Location (Short Link)
+            </a>
+            <a href="https://maps.app.goo.gl/6BgXcKyBQLhb29g18?g_st=awb" target="_blank" class="location-btn">
+              <i class="fab fa-google"></i> Open in Google Maps
+            </a>
+          </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; border-radius: 16px; text-align: center;">
+          <i class="fas fa-truck" style="font-size: 48px; margin-bottom: 15px;"></i>
+          <h3 style="margin-bottom: 10px;">Fast Delivery</h3>
+          <p>We deliver countrywide within 24-48 hours</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Videos Section -->
+    <div class="videos-section">
+      <h2 class="section-title">
+        <i class="fas fa-play-circle"></i> Shopping Experience
+      </h2>
+      <div class="videos-grid">
+        <div class="video-container">
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                    title="Shopping Experience 1" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-title">Amazing Shopping Deals</div>
+        </div>
+        
+        <div class="video-container">
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                    title="Shopping Experience 2" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-title">Customer Reviews</div>
+        </div>
+        
+        <div class="video-container">
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                    title="Shopping Experience 3" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-title">Store Tour</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS POPUP MODAL -->
+  <div id="successModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-icon">
+        <i class="fas fa-check"></i>
+      </div>
+      <h2>Congratulations!</h2>
+      <p>
+        Order placed successfully. Check your email in 2 hours to confirm your order for dispatch.
+      </p>
+      <button class="modal-btn" onclick="closeModal()">
+        <i class="fas fa-thumbs-up"></i> Got It!
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Form validation - enable submit button only when all fields are filled
+    const form = document.getElementById('orderForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const inputs = form.querySelectorAll('input[required], textarea[required]');
+
+    function checkFormValidity() {
+      let allFilled = true;
+      inputs.forEach(input => {
+        if (!input.value.trim()) {
+          allFilled = false;
+        }
+      });
+      submitBtn.disabled = !allFilled;
+    }
+
+    inputs.forEach(input => {
+      input.addEventListener('input', checkFormValidity);
+      input.addEventListener('change', checkFormValidity);
+    });
+
+    // Intercept form submission
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const formData = new FormData(form);
+
+      fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        headers: {
+          'Accept': 'application/json'
+        }
+      })
+      .then(response => {
+        if (response.ok) {
+          document.getElementById('successModal').style.display = 'flex';
+          form.reset();
+          submitBtn.disabled = true;
+        } else {
+          alert('There was an error submitting your order. Please try again or contact us on WhatsApp.');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('There was an error submitting your order. Please try again or contact us on WhatsApp.');
+      });
+    });
+
+    function closeModal() {
+      document.getElementById('successModal').style.display = 'none';
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById('successModal');
+      if (event.target == modal) {
+        modal.style.display = 'none';
+      }
+    }
+  </script>
+
+</body>
+</html>
